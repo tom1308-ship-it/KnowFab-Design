@@ -1,0 +1,256 @@
+.editor-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr 320px;
+  gap: 0;
+  min-height: calc(100vh - 190px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.editor-panel,
+.viewport-wrap {
+  background: #0f172a;
+  border-radius: 0;
+}
+
+.leftPanel {
+  border-right: 1px solid var(--border);
+  padding: 12px;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+.rightPanel {
+  border-left: 1px solid var(--border);
+  padding: 14px;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  overflow: auto;
+}
+
+.cad-filter-box {
+  background: #0d172a;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.tree-list {
+  display: grid;
+  gap: 6px;
+}
+
+.tree-item {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  padding: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  display: grid;
+  gap: 3px;
+  transition: background 0.15s ease;
+}
+
+.tree-item:hover,
+.tree-item.active {
+  background: #16233c;
+}
+
+.cad-status-note {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.centerPanel {
+  padding: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: #0d1527;
+}
+
+.viewport-toolbar {
+  display: flex;
+  gap: 10px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  background: #0e1628;
+}
+
+.editor-cad-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tool {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+
+.tool:hover {
+  background: #15233c;
+}
+
+.tool-primary {
+  background: linear-gradient(180deg, #3b82f6, #2563eb);
+  border-color: #2563eb;
+}
+
+.tool-danger {
+  background: #3a1d10;
+  border-color: #8a4517;
+}
+
+.viewport {
+  position: relative;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(180deg, #0c1527, #111d34);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.part-shape {
+  width: 65%;
+  height: 55%;
+  background: #6d819a;
+  clip-path: polygon(10% 20%, 65% 10%, 90% 30%, 85% 75%, 40% 90%, 10% 65%);
+  transform: none;
+  left: auto;
+  top: auto;
+  position: relative;
+  box-shadow: none;
+}
+
+.slot {
+  display: none;
+}
+
+.no-go-zone {
+  border: 2px solid var(--red);
+  background: rgba(255, 0, 0, 0.15);
+  border-radius: 10px;
+  transform: none;
+  left: 60%;
+  top: 30%;
+  width: 120px;
+  height: 90px;
+}
+
+.heatmap-layer {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 38% 42%, rgba(59, 130, 246, 0.22), transparent 16%),
+    radial-gradient(circle at 55% 35%, rgba(245, 158, 11, 0.18), transparent 15%),
+    radial-gradient(circle at 68% 58%, rgba(239, 68, 68, 0.18), transparent 14%),
+    radial-gradient(circle at 48% 68%, rgba(34, 197, 94, 0.14), transparent 14%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.heatmap-layer.enabled {
+  opacity: 0.55;
+}
+
+.point-marker {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.point-marker:hover {
+  transform: translate(-50%, -50%) scale(1.12);
+}
+
+.point-marker.ki,
+.point-marker.manual {
+  background: var(--blue);
+}
+
+.point-marker.ok {
+  background: var(--green);
+}
+
+.point-marker.warning {
+  background: var(--orange);
+}
+
+.point-marker.error {
+  background: var(--red);
+}
+
+.point-marker.active {
+  transform: translate(-50%, -50%) scale(1.25);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.18), 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.conflict-line {
+  position: absolute;
+  height: 3px;
+  background: var(--orange);
+  transform-origin: left center;
+}
+
+.conflict-line.error {
+  background: var(--red);
+}
+
+.status-bar {
+  height: 28px;
+  border-top: 1px solid var(--border);
+  padding: 6px 16px;
+  font-size: 12px;
+  color: var(--muted);
+  background: #0d1527;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 0;
+}
+
+.editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 1360px) {
+  .editor-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .leftPanel,
+  .rightPanel {
+    border: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .viewport {
+    min-height: 420px;
+  }
+}

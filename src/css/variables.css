@@ -1,0 +1,37 @@
+:root {
+  --bg: #0b1220;
+  --sidebar: #0a1020;
+  --surface: #0f172a;
+  --card: #111827;
+  --card-soft: #0d172a;
+  --border: #22314c;
+
+  --text: #e6eefc;
+  --text-muted: #8ea3c2;
+
+  --primary: #2563eb;
+  --info: #3b82f6;
+  --success: #22c55e;
+  --warning: #f97316;
+  --error: #ef4444;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+
+  --font-ui: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  font-family: var(--font-ui);
+  background: radial-gradient(circle at top right, #14223c 0%, var(--bg) 45%);
+  color: var(--text);
+}
